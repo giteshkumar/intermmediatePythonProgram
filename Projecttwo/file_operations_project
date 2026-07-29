@@ -1,0 +1,224 @@
+import os
+import json
+import shutil
+import logging
+from pathlib import Path
+from datetime import datetime
+
+# -----------------------------
+# Logging Configuration
+# -----------------------------
+LOG_DIR = Path("logs")
+LOG_DIR.mkdir(exist_ok=True)
+
+logging.basicConfig(
+    filename=LOG_DIR / "app.log",
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+# -----------------------------
+# File Manager Class
+# -----------------------------
+class FileManager:
+
+    def __init__(self, file_path):
+        self.file_path = Path(file_path)
+
+    def create_file(self):
+        try:
+            self.file_path.parent.mkdir(parents=True, exist_ok=True)
+
+            if not self.file_path.exists():
+                self.file_path.touch()
+                print("✅ File created.")
+                logging.info("File created.")
+            else:
+                print("File already exists.")
+
+        except Exception as e:
+            logging.error(e)
+            print(e)
+
+    def write_file(self, data):
+        try:
+            with open(self.file_path, "w", encoding="utf-8") as file:
+                file.write(data)
+
+            print("✅ Data written successfully.")
+            logging.info("Data written.")
+
+        except Exception as e:
+            logging.error(e)
+
+    def append_file(self, data):
+        try:
+            with open(self.file_path, "a", encoding="utf-8") as file:
+                file.write("\n" + data)
+
+            print("✅ Data appended.")
+            logging.info("Data appended.")
+
+        except Exception as e:
+            logging.error(e)
+
+    def read_file(self):
+        try:
+            with open(self.file_path, "r", encoding="utf-8") as file:
+                content = file.read()
+
+            print("\n----- FILE CONTENT -----")
+            print(content)
+            print("------------------------")
+
+            logging.info("File read.")
+
+        except FileNotFoundError:
+            print("File not found.")
+
+    def file_info(self):
+
+        if self.file_path.exists():
+
+            size = self.file_path.stat().st_size
+
+            modified = datetime.fromtimestamp(
+                self.file_path.stat().st_mtime
+            )
+
+            print(f"\nName      : {self.file_path.name}")
+            print(f"Location  : {self.file_path.resolve()}")
+            print(f"Size      : {size} Bytes")
+            print(f"Modified  : {modified}")
+
+        else:
+            print("File doesn't exist.")
+
+    def copy_file(self, destination):
+
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+
+        shutil.copy2(self.file_path, destination)
+
+        print("✅ File copied.")
+
+    def move_file(self, destination):
+
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+
+        shutil.move(str(self.file_path), str(destination))
+
+        self.file_path = destination
+
+        print("✅ File moved.")
+
+    def rename_file(self, new_name):
+
+        new_path = self.file_path.with_name(new_name)
+
+        self.file_path.rename(new_path)
+
+        self.file_path = new_path
+
+        print("✅ File renamed.")
+
+    def delete_file(self):
+
+        if self.file_path.exists():
+
+            self.file_path.unlink()
+
+            print("✅ File deleted.")
+
+        else:
+            print("File not found.")
+
+# -----------------------------
+# Configuration
+# -----------------------------
+
+CONFIG_FILE = Path("config.json")
+
+if not CONFIG_FILE.exists():
+
+    config = {
+
+        "author": "Your Name",
+        "version": "1.0",
+        "default_file": "data/sample.txt"
+
+    }
+
+    with open(CONFIG_FILE, "w") as f:
+        json.dump(config, f, indent=4)
+
+with open(CONFIG_FILE) as f:
+    config = json.load(f)
+
+manager = FileManager(config["default_file"])
+
+# -----------------------------
+# Menu
+# -----------------------------
+
+while True:
+
+    print("""
+==========================
+ FILE MANAGEMENT SYSTEM
+==========================
+
+1. Create File
+2. Write File
+3. Append File
+4. Read File
+5. File Info
+6. Copy File
+7. Move File
+8. Rename File
+9. Delete File
+0. Exit
+""")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        manager.create_file()
+
+    elif choice == "2":
+        text = input("Enter data: ")
+        manager.write_file(text)
+
+    elif choice == "3":
+        text = input("Append text: ")
+        manager.append_file(text)
+
+    elif choice == "4":
+        manager.read_file()
+
+    elif choice == "5":
+        manager.file_info()
+
+    elif choice == "6":
+        dest = input("Destination: ")
+        manager.copy_file(dest)
+
+    elif choice == "7":
+        dest = input("Move To: ")
+        manager.move_file(dest)
+
+    elif choice == "8":
+        name = input("New Name: ")
+        manager.rename_file(name)
+
+    elif choice == "9":
+        manager.delete_file()
+
+    elif choice == "0":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice.")
