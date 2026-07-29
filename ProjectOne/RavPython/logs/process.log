@@ -1,0 +1,78 @@
+2026-07-29 16:50:20,627 | INFO | ========================================
+2026-07-29 16:50:20,627 | INFO | Starting Weekly Rave Processing
+2026-07-29 16:50:20,627 | INFO | ========================================
+2026-07-29 16:50:20,627 | INFO | Reading input CSV...
+2026-07-29 16:50:20,627 | ERROR | Application Failed
+Traceback (most recent call last):
+  File "/home/gitesh/GitRepo/RavPython/main.py", line 62, in process
+    dataframe = load_csv(INPUT_FILE)
+  File "/home/gitesh/GitRepo/RavPython/src/csv_reader.py", line 23, in load_csv
+    raise FileNotFoundError(
+FileNotFoundError: Input file not found: input/opt-details-data-2026-06-24.csv
+2026-07-29 16:52:51,229 | INFO | ========================================
+2026-07-29 16:52:51,229 | INFO | Starting Weekly Rave Processing
+2026-07-29 16:52:51,229 | INFO | ========================================
+2026-07-29 16:52:51,229 | INFO | Reading input CSV...
+2026-07-29 16:52:51,230 | ERROR | Application Failed
+Traceback (most recent call last):
+  File "/home/gitesh/GitRepo/RavPython/src/csv_reader.py", line 28, in load_csv
+    dataframe = pd.read_csv(file_path)
+  File "/home/gitesh/.local/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/gitesh/.local/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/gitesh/.local/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/gitesh/.local/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/gitesh/.local/lib/python3.10/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "pandas/_libs/parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/gitesh/GitRepo/RavPython/main.py", line 62, in process
+    dataframe = load_csv(INPUT_FILE)
+  File "/home/gitesh/GitRepo/RavPython/src/csv_reader.py", line 33, in load_csv
+    raise Exception(
+Exception: Unable to read CSV file: No columns to parse from file
+2026-07-29 16:54:10,557 | INFO | ========================================
+2026-07-29 16:54:10,557 | INFO | Starting Weekly Rave Processing
+2026-07-29 16:54:10,557 | INFO | ========================================
+2026-07-29 16:54:10,557 | INFO | Reading input CSV...
+2026-07-29 16:54:10,567 | INFO | Rows Loaded : 6
+2026-07-29 16:54:10,568 | INFO | Cleaning Data...
+2026-07-29 16:54:10,575 | INFO | Validating Data...
+2026-07-29 16:54:10,576 | INFO | Valid Records : 5
+2026-07-29 16:54:10,576 | INFO | Error Records : 1
+2026-07-29 16:54:10,576 | INFO | Removing Duplicate Owners...
+2026-07-29 16:54:10,580 | INFO | Duplicate Records : 1
+2026-07-29 16:54:10,580 | INFO | Assigning Unique IDs...
+2026-07-29 16:54:10,581 | INFO | Formatting Phone Numbers...
+2026-07-29 16:54:10,581 | INFO | Writing Rave File...
+2026-07-29 16:54:10,586 | INFO | Writing Duplicate Report...
+2026-07-29 16:54:10,587 | INFO | Writing Error Report...
+2026-07-29 16:54:10,587 | INFO | ========================================
+2026-07-29 16:54:10,587 | INFO | Processing Completed Successfully
+2026-07-29 16:54:10,587 | INFO | ========================================
+2026-07-29 17:58:06,155 | INFO | ========================================
+2026-07-29 17:58:06,155 | INFO | Starting Weekly Rave Processing
+2026-07-29 17:58:06,155 | INFO | ========================================
+2026-07-29 17:58:06,155 | INFO | Reading input CSV...
+2026-07-29 17:58:06,157 | INFO | Rows Loaded : 6
+2026-07-29 17:58:06,157 | INFO | Cleaning Data...
+2026-07-29 17:58:06,160 | INFO | Validating Data...
+2026-07-29 17:58:06,161 | INFO | Valid Records : 5
+2026-07-29 17:58:06,161 | INFO | Error Records : 1
+2026-07-29 17:58:06,161 | INFO | Removing Duplicate Owners...
+2026-07-29 17:58:06,162 | INFO | Duplicate Records : 1
+2026-07-29 17:58:06,163 | INFO | Assigning Unique IDs...
+2026-07-29 17:58:06,163 | INFO | Formatting Phone Numbers...
+2026-07-29 17:58:06,164 | INFO | Writing Rave File...
+2026-07-29 17:58:06,167 | INFO | Writing Duplicate Report...
+2026-07-29 17:58:06,167 | INFO | Writing Error Report...
+2026-07-29 17:58:06,168 | INFO | ========================================
+2026-07-29 17:58:06,168 | INFO | Processing Completed Successfully
+2026-07-29 17:58:06,168 | INFO | ========================================

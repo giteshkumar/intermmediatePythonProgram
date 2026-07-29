@@ -1,0 +1,578 @@
+Create a file:
+
+```bash
+README.md
+```
+
+inside your project root:
+
+```text
+RavPython/
+│
+├── README.md
+├── main.py
+├── src/
+├── input/
+├── output/
+├── logs/
+├── mapping/
+└── tests/
+```
+
+Use the following content:
+
+---
+
+# Rave Python Data Processing Application
+
+## Project Overview
+
+The **Rave Python Data Processing Application** is a data transformation and cleanup utility developed for processing HOA (Homeowners Association) member registration exports and preparing a clean CSV file for upload into the **Rave emergency notification system**.
+
+The application processes raw WordPress user export data and performs:
+
+* CSV data loading
+* Data cleaning
+* Email and name normalization
+* Mandatory field validation
+* Duplicate homeowner detection
+* Permanent Unique ID generation
+* Phone number formatting
+* Rave CSV generation
+* Error reporting
+* Duplicate reporting
+* Application logging
+
+The application is designed to run weekly when new homeowner registration data is exported.
+
+---
+
+# Business Requirement
+
+The HOA website allows homeowners to register for private document access.
+
+During registration:
+
+* Owners can opt-in for emergency alerts through Rave.
+* The website exports homeowner information.
+* The exported data contains duplicate users, incomplete records, and invalid data.
+
+This application converts the raw export file into a Rave-compatible upload file.
+
+---
+
+# Key Features
+
+## 1. CSV Import
+
+Reads homeowner registration data from CSV format.
+
+Example input:
+
+```
+input/
+└── opt-details-data-2026-06-24.csv
+```
+
+---
+
+## 2. Data Cleaning
+
+The application cleans:
+
+* Extra spaces
+* Empty values
+* Name formatting
+* Email formatting
+
+Example:
+
+Before:
+
+```
+ john smith 
+ JOHN@EMAIL.COM
+```
+
+After:
+
+```
+John Smith
+john@email.com
+```
+
+---
+
+## 3. Validation
+
+The following fields are mandatory for Rave:
+
+| Field      | Required |
+| ---------- | -------- |
+| First Name | Yes      |
+| Last Name  | Yes      |
+| Unique ID  | Yes      |
+| Email      | Yes      |
+| Phone      | Optional |
+
+Invalid records are moved into:
+
+```
+output/errors.csv
+```
+
+---
+
+## 4. Duplicate Handling
+
+The application detects duplicate homeowner records.
+
+Duplicate scenarios handled:
+
+* Same email address
+* Multiple household members
+* Multiple property ownership records
+
+Duplicate records are exported:
+
+```
+output/duplicates.csv
+```
+
+---
+
+## 5. Unique ID Generation
+
+The Rave system requires every user to have a unique identifier.
+
+Rules:
+
+### Existing WordPress User
+
+Example:
+
+```
+User ID = 1025
+```
+
+Generated:
+
+```
+Unique ID = 1025
+```
+
+---
+
+### Household Member Without User ID
+
+A permanent UUID is generated.
+
+Example:
+
+```
+Unique ID =
+4a7b8c12-9d33-4e9f-b111-123456789abc
+```
+
+The mapping is stored in:
+
+```
+mapping/household_uuid.json
+```
+
+This ensures the same person receives the same ID during future weekly runs.
+
+---
+
+## 6. Phone Number Formatting
+
+Phone numbers are converted into numeric-only format.
+
+Example:
+
+Input:
+
+```
+(555) 123-4567
+```
+
+Output:
+
+```
+5551234567
+```
+
+---
+
+# Project Structure
+
+```
+RavPython/
+
+│
+├── main.py
+│
+├── input/
+│   └── opt-details-data-2026-06-24.csv
+│
+├── output/
+│   ├── rave_people.csv
+│   ├── errors.csv
+│   └── duplicates.csv
+│
+├── mapping/
+│   └── household_uuid.json
+│
+├── logs/
+│   └── process.log
+│
+├── src/
+│   ├── csv_reader.py
+│   ├── data_cleaner.py
+│   ├── validator.py
+│   ├── duplicate_handler.py
+│   ├── unique_id_generator.py
+│   ├── phone_formatter.py
+│   ├── rave_exporter.py
+│   ├── error_exporter.py
+│   ├── duplicate_exporter.py
+│   ├── logger.py
+│   └── utilities.py
+│
+└── tests/
+```
+
+---
+
+# Technology Stack
+
+| Technology   | Purpose                 |
+| ------------ | ----------------------- |
+| Python 3.10+ | Application development |
+| Pandas       | CSV processing          |
+| UUID         | Unique ID generation    |
+| Logging      | Application monitoring  |
+
+---
+
+# Installation Guide
+
+## Step 1: Clone Repository
+
+```bash
+git clone <repository-url>
+```
+
+Navigate into project:
+
+```bash
+cd RavPython
+```
+
+---
+
+## Step 2: Verify Python Version
+
+Check:
+
+```bash
+python3 --version
+```
+
+Recommended:
+
+```
+Python 3.10+
+```
+
+---
+
+## Step 3: Install Dependencies
+
+Install required packages:
+
+```bash
+pip3 install pandas
+```
+
+---
+
+# Input File Setup
+
+Place the HOA export CSV file inside:
+
+```
+input/
+```
+
+Example:
+
+```
+input/
+└── opt-details-data-2026-06-24.csv
+```
+
+The CSV should contain fields similar to:
+
+```csv
+User ID,
+First Name,
+Last Name,
+Email,
+Phone
+```
+
+---
+
+# Running the Application
+
+From the project root:
+
+```bash
+python3 main.py
+```
+
+Example:
+
+```bash
+/home/user/RavPython$ python3 main.py
+```
+
+---
+
+# Application Execution Flow
+
+```
+                Input CSV
+                    |
+                    |
+                    v
+
+             CSV Reader
+
+                    |
+                    v
+
+            Data Cleaning
+
+                    |
+                    v
+
+             Validation
+
+              /        \
+             /          \
+            v            v
+
+      Valid Data     Error Data
+            |
+            |
+            v
+
+    Duplicate Processing
+
+        /          \
+       /            \
+      v              v
+
+Rave Records   Duplicate Records
+
+      |
+      |
+      v
+
+Unique ID Generation
+
+      |
+      |
+      v
+
+Phone Formatting
+
+      |
+      |
+      v
+
+Rave CSV Export
+```
+
+---
+
+# Output Files
+
+After successful execution:
+
+```
+output/
+
+├── rave_people.csv
+```
+
+Final file uploaded to Rave system.
+
+```
+output/
+
+├── errors.csv
+```
+
+Contains records requiring database correction.
+
+```
+output/
+
+├── duplicates.csv
+```
+
+Contains duplicate users removed from upload.
+
+---
+
+# Logs
+
+Application logs are stored at:
+
+```
+logs/process.log
+```
+
+Example:
+
+```
+2026-07-29 16:50:20 INFO Starting Weekly Rave Processing
+
+2026-07-29 16:50:21 INFO CSV Loaded Successfully
+
+2026-07-29 16:50:22 INFO Duplicate Processing Completed
+
+2026-07-29 16:50:23 INFO Export Completed
+```
+
+---
+
+# Troubleshooting
+
+## Error: Input file not found
+
+Example:
+
+```
+FileNotFoundError:
+input/opt-details-data.csv
+```
+
+Solution:
+
+Verify the CSV exists:
+
+```bash
+ls input
+```
+
+---
+
+## Error: Empty CSV file
+
+Example:
+
+```
+No columns to parse from file
+```
+
+Solution:
+
+Check CSV content:
+
+```bash
+cat input/file.csv
+```
+
+The file must contain headers.
+
+---
+
+## Error: Missing Python package
+
+Example:
+
+```
+ModuleNotFoundError: No module named pandas
+```
+
+Solution:
+
+Install dependency:
+
+```bash
+pip3 install pandas
+```
+
+---
+
+# Testing
+
+Run application test:
+
+```bash
+python3 main.py
+```
+
+Verify output:
+
+```bash
+ls output
+```
+
+Expected:
+
+```
+rave_people.csv
+errors.csv
+duplicates.csv
+```
+
+---
+
+# Future Enhancements
+
+Possible improvements:
+
+* Database integration
+* Automated weekly scheduling
+* Web dashboard
+* Email notification after processing
+* Automated Rave API upload
+* Advanced duplicate matching using property ownership data
+* Unit test coverage
+
+---
+
+# Developer Notes
+
+The application follows a modular architecture.
+
+Each component has a single responsibility:
+
+| Module                 | Responsibility       |
+| ---------------------- | -------------------- |
+| csv_reader.py          | Load CSV files       |
+| data_cleaner.py        | Clean raw data       |
+| validator.py           | Validate records     |
+| duplicate_handler.py   | Remove duplicates    |
+| unique_id_generator.py | Generate stable IDs  |
+| phone_formatter.py     | Format phone numbers |
+| rave_exporter.py       | Create Rave file     |
+| error_exporter.py      | Export errors        |
+| duplicate_exporter.py  | Export duplicates    |
+| logger.py              | Logging management   |
+
+---
+
+# License
+
+Developed for HOA Rave Data Processing Automation.
+
+---
+
+This README will also help you explain the documents the **architecture, execution flow, business rules, and deployment steps**.
+
