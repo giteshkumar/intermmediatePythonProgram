@@ -1,0 +1,12 @@
+The next time you run the program, it automatically loads the contacts from contacts.json, so your data persists between sessions.
+
+This project is suitable for a beginner-to-intermediate Python.
+
+Functions
+Lists and dictionaries
+File handling with JSON
+Exception handling (JSONDecodeError)
+Case-insensitive searching
+CRUD operations (Create, Read, Update, Delete)
+Sorting with sorted() and lambda
+Modular, menu-driven programming
